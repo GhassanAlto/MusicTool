@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="65255eee8e7141a7b521fa90cd5c22fc" Name="Diagram1">
+        <EntityTypeShape EntityType="MusicDatenbankModel.Album" Width="1.5" PointX="3" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MusicDatenbankModel.Artist" Width="1.5" PointX="4.125" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MusicDatenbankModel.Song" Width="1.5" PointX="5.25" PointY="0.875" IsExpanded="true" />
+        <AssociationConnector Association="MusicDatenbankModel.FK__Albums__fk_artis__3B75D760" ManuallyRouted="false" />
+        <AssociationConnector Association="MusicDatenbankModel.FK__Songs__fk_artist__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="MusicDatenbankModel.AlbumSongs" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

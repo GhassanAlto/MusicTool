@@ -1,0 +1,263 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="MusicDatenbankModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Albums">
+          <Key>
+            <PropertyRef Name="id_album" />
+          </Key>
+          <Property Name="id_album" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fk_artist" Type="int" Nullable="false" />
+          <Property Name="albumtitle" Type="varchar" MaxLength="255" />
+          <Property Name="release" Type="date" />
+        </EntityType>
+        <EntityType Name="AlbumSongs">
+          <Key>
+            <PropertyRef Name="id_album" />
+            <PropertyRef Name="id_song" />
+          </Key>
+          <Property Name="id_album" Type="int" Nullable="false" />
+          <Property Name="id_song" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Artists">
+          <Key>
+            <PropertyRef Name="id_artist" />
+          </Key>
+          <Property Name="id_artist" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="lastname" Type="varchar" MaxLength="255" />
+          <Property Name="firstname" Type="varchar" MaxLength="255" />
+          <Property Name="age" Type="int" />
+        </EntityType>
+        <EntityType Name="Songs">
+          <Key>
+            <PropertyRef Name="id_song" />
+          </Key>
+          <Property Name="id_song" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fk_artist" Type="int" Nullable="false" />
+          <Property Name="songtitle" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="release" Type="date" />
+        </EntityType>
+        <Association Name="FK__Albums__fk_artis__3B75D760">
+          <End Role="Artists" Type="Self.Artists" Multiplicity="1" />
+          <End Role="Albums" Type="Self.Albums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artists">
+              <PropertyRef Name="id_artist" />
+            </Principal>
+            <Dependent Role="Albums">
+              <PropertyRef Name="fk_artist" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AlbumSong__id_al__4222D4EF">
+          <End Role="Albums" Type="Self.Albums" Multiplicity="1" />
+          <End Role="AlbumSongs" Type="Self.AlbumSongs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Albums">
+              <PropertyRef Name="id_album" />
+            </Principal>
+            <Dependent Role="AlbumSongs">
+              <PropertyRef Name="id_album" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AlbumSong__id_so__4316F928">
+          <End Role="Songs" Type="Self.Songs" Multiplicity="1" />
+          <End Role="AlbumSongs" Type="Self.AlbumSongs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Songs">
+              <PropertyRef Name="id_song" />
+            </Principal>
+            <Dependent Role="AlbumSongs">
+              <PropertyRef Name="id_song" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Songs__fk_artist__3F466844">
+          <End Role="Artists" Type="Self.Artists" Multiplicity="1" />
+          <End Role="Songs" Type="Self.Songs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artists">
+              <PropertyRef Name="id_artist" />
+            </Principal>
+            <Dependent Role="Songs">
+              <PropertyRef Name="fk_artist" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MusicDatenbankModelStoreContainer">
+          <EntitySet Name="Albums" EntityType="Self.Albums" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AlbumSongs" EntityType="Self.AlbumSongs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Artists" EntityType="Self.Artists" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Songs" EntityType="Self.Songs" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Albums__fk_artis__3B75D760" Association="Self.FK__Albums__fk_artis__3B75D760">
+            <End Role="Artists" EntitySet="Artists" />
+            <End Role="Albums" EntitySet="Albums" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AlbumSong__id_al__4222D4EF" Association="Self.FK__AlbumSong__id_al__4222D4EF">
+            <End Role="Albums" EntitySet="Albums" />
+            <End Role="AlbumSongs" EntitySet="AlbumSongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AlbumSong__id_so__4316F928" Association="Self.FK__AlbumSong__id_so__4316F928">
+            <End Role="Songs" EntitySet="Songs" />
+            <End Role="AlbumSongs" EntitySet="AlbumSongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Songs__fk_artist__3F466844" Association="Self.FK__Songs__fk_artist__3F466844">
+            <End Role="Artists" EntitySet="Artists" />
+            <End Role="Songs" EntitySet="Songs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MusicDatenbankModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Album">
+          <Key>
+            <PropertyRef Name="id_album" />
+          </Key>
+          <Property Name="id_album" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fk_artist" Type="Int32" Nullable="false" />
+          <Property Name="albumtitle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="release" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Artist" Relationship="Self.FK__Albums__fk_artis__3B75D760" FromRole="Albums" ToRole="Artists" />
+          <NavigationProperty Name="Songs" Relationship="Self.AlbumSongs" FromRole="Albums" ToRole="Songs" />
+        </EntityType>
+        <EntityType Name="Artist">
+          <Key>
+            <PropertyRef Name="id_artist" />
+          </Key>
+          <Property Name="id_artist" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="lastname" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="firstname" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="age" Type="Int32" />
+          <NavigationProperty Name="Albums" Relationship="Self.FK__Albums__fk_artis__3B75D760" FromRole="Artists" ToRole="Albums" />
+          <NavigationProperty Name="Songs" Relationship="Self.FK__Songs__fk_artist__3F466844" FromRole="Artists" ToRole="Songs" />
+        </EntityType>
+        <EntityType Name="Song">
+          <Key>
+            <PropertyRef Name="id_song" />
+          </Key>
+          <Property Name="id_song" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fk_artist" Type="Int32" Nullable="false" />
+          <Property Name="songtitle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="release" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Artist" Relationship="Self.FK__Songs__fk_artist__3F466844" FromRole="Songs" ToRole="Artists" />
+          <NavigationProperty Name="Albums" Relationship="Self.AlbumSongs" FromRole="Songs" ToRole="Albums" />
+        </EntityType>
+        <Association Name="FK__Albums__fk_artis__3B75D760">
+          <End Role="Artists" Type="Self.Artist" Multiplicity="1" />
+          <End Role="Albums" Type="Self.Album" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artists">
+              <PropertyRef Name="id_artist" />
+            </Principal>
+            <Dependent Role="Albums">
+              <PropertyRef Name="fk_artist" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Songs__fk_artist__3F466844">
+          <End Role="Artists" Type="Self.Artist" Multiplicity="1" />
+          <End Role="Songs" Type="Self.Song" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artists">
+              <PropertyRef Name="id_artist" />
+            </Principal>
+            <Dependent Role="Songs">
+              <PropertyRef Name="fk_artist" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AlbumSongs">
+          <End Role="Albums" Type="Self.Album" Multiplicity="*" />
+          <End Role="Songs" Type="Self.Song" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="MusicDatenbankEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Albums" EntityType="Self.Album" />
+          <EntitySet Name="Artists" EntityType="Self.Artist" />
+          <EntitySet Name="Songs" EntityType="Self.Song" />
+          <AssociationSet Name="FK__Albums__fk_artis__3B75D760" Association="Self.FK__Albums__fk_artis__3B75D760">
+            <End Role="Artists" EntitySet="Artists" />
+            <End Role="Albums" EntitySet="Albums" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Songs__fk_artist__3F466844" Association="Self.FK__Songs__fk_artist__3F466844">
+            <End Role="Artists" EntitySet="Artists" />
+            <End Role="Songs" EntitySet="Songs" />
+          </AssociationSet>
+          <AssociationSet Name="AlbumSongs" Association="Self.AlbumSongs">
+            <End Role="Albums" EntitySet="Albums" />
+            <End Role="Songs" EntitySet="Songs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MusicDatenbankModelStoreContainer" CdmEntityContainer="MusicDatenbankEntities">
+          <EntitySetMapping Name="Albums">
+            <EntityTypeMapping TypeName="MusicDatenbankModel.Album">
+              <MappingFragment StoreEntitySet="Albums">
+                <ScalarProperty Name="id_album" ColumnName="id_album" />
+                <ScalarProperty Name="fk_artist" ColumnName="fk_artist" />
+                <ScalarProperty Name="albumtitle" ColumnName="albumtitle" />
+                <ScalarProperty Name="release" ColumnName="release" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Artists">
+            <EntityTypeMapping TypeName="MusicDatenbankModel.Artist">
+              <MappingFragment StoreEntitySet="Artists">
+                <ScalarProperty Name="id_artist" ColumnName="id_artist" />
+                <ScalarProperty Name="lastname" ColumnName="lastname" />
+                <ScalarProperty Name="firstname" ColumnName="firstname" />
+                <ScalarProperty Name="age" ColumnName="age" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Songs">
+            <EntityTypeMapping TypeName="MusicDatenbankModel.Song">
+              <MappingFragment StoreEntitySet="Songs">
+                <ScalarProperty Name="id_song" ColumnName="id_song" />
+                <ScalarProperty Name="fk_artist" ColumnName="fk_artist" />
+                <ScalarProperty Name="songtitle" ColumnName="songtitle" />
+                <ScalarProperty Name="release" ColumnName="release" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="AlbumSongs" TypeName="MusicDatenbankModel.AlbumSongs" StoreEntitySet="AlbumSongs">
+            <EndProperty Name="Albums">
+              <ScalarProperty Name="id_album" ColumnName="id_album" />
+            </EndProperty>
+            <EndProperty Name="Songs">
+              <ScalarProperty Name="id_song" ColumnName="id_song" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Kein" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
